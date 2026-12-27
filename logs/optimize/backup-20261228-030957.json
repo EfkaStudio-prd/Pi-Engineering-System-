@@ -1,0 +1,102 @@
+﻿[
+    {
+        "Area":  "startup",
+        "Target":  "HKCU Run\\GoogleChromeAutoLaunch_1FD0D126B90BA24889B6794D199E0F07",
+        "Undo":  "\n        Set-ItemProperty -Path $runKey -Name $chromeValue.Name -Value $chromeValue.Value\n    "
+    },
+    {
+        "Area":  "startup",
+        "Target":  "Startup\\Comet.lnk",
+        "Undo":  "\n        Move-Item -LiteralPath $parkedComet -Destination $comet -Force\n    "
+    },
+    {
+        "Area":  "edge",
+        "Target":  "HKCU Policies\\Edge\\StartupBoostEnabled",
+        "Undo":  "\n        if ($null -eq $prev) { Remove-ItemProperty -Path $edgePol -Name $name -EA SilentlyContinue }\n        else { New-ItemProperty -Path $edgePol -Name $name -Value $prev -PropertyType DWord -Force | Out-Null }\n    "
+    },
+    {
+        "Area":  "edge",
+        "Target":  "HKCU Policies\\Edge\\BackgroundModeEnabled",
+        "Undo":  "\n        if ($null -eq $prev) { Remove-ItemProperty -Path $edgePol -Name $name -EA SilentlyContinue }\n        else { New-ItemProperty -Path $edgePol -Name $name -Value $prev -PropertyType DWord -Force | Out-Null }\n    "
+    },
+    {
+        "Area":  "shell",
+        "Target":  "HKCU Explorer\\Advanced\\TaskbarDa",
+        "Undo":  "\n        if ($null -eq $prev) { Remove-ItemProperty -Path $adv -Name $name -EA SilentlyContinue }\n        else { New-ItemProperty -Path $adv -Name $name -Value $prev -PropertyType DWord -Force | Out-Null }\n    "
+    },
+    {
+        "Area":  "shell",
+        "Target":  "HKCU Explorer\\Advanced\\TaskbarMn",
+        "Undo":  "\n        if ($null -eq $prev) { Remove-ItemProperty -Path $adv -Name $name -EA SilentlyContinue }\n        else { New-ItemProperty -Path $adv -Name $name -Value $prev -PropertyType DWord -Force | Out-Null }\n    "
+    },
+    {
+        "Area":  "uwp",
+        "Target":  "BackgroundAccessApplications\\GlobalUserDisabled",
+        "Undo":  "\n    if ($null -eq $prevBg) { Remove-ItemProperty -Path $bg -Name \u0027GlobalUserDisabled\u0027 -EA SilentlyContinue }\n    else { New-ItemProperty -Path $bg -Name \u0027GlobalUserDisabled\u0027 -Value $prevBg -PropertyType DWord -Force | Out-Null }\n"
+    },
+    {
+        "Area":  "uwp",
+        "Target":  "ContentDeliveryManager\\SilentInstalledAppsEnabled",
+        "Undo":  "\n        if ($null -eq $prev) { Remove-ItemProperty -Path $store -Name $name -EA SilentlyContinue }\n        else { New-ItemProperty -Path $store -Name $name -Value $prev -PropertyType DWord -Force | Out-Null }\n    "
+    },
+    {
+        "Area":  "uwp",
+        "Target":  "ContentDeliveryManager\\SoftLandingEnabled",
+        "Undo":  "\n        if ($null -eq $prev) { Remove-ItemProperty -Path $store -Name $name -EA SilentlyContinue }\n        else { New-ItemProperty -Path $store -Name $name -Value $prev -PropertyType DWord -Force | Out-Null }\n    "
+    },
+    {
+        "Area":  "service",
+        "Target":  "MapsBroker (Automatic -\u003e Disabled)",
+        "Undo":  "\n        Set-Service -Name $name -StartupType $prevStart -EA SilentlyContinue\n    "
+    },
+    {
+        "Area":  "service",
+        "Target":  "XboxGipSvc (Manual -\u003e Disabled)",
+        "Undo":  "\n        Set-Service -Name $name -StartupType $prevStart -EA SilentlyContinue\n    "
+    },
+    {
+        "Area":  "service",
+        "Target":  "XblAuthManager (Manual -\u003e Disabled)",
+        "Undo":  "\n        Set-Service -Name $name -StartupType $prevStart -EA SilentlyContinue\n    "
+    },
+    {
+        "Area":  "service",
+        "Target":  "XblGameSave (Manual -\u003e Disabled)",
+        "Undo":  "\n        Set-Service -Name $name -StartupType $prevStart -EA SilentlyContinue\n    "
+    },
+    {
+        "Area":  "service",
+        "Target":  "XboxNetApiSvc (Manual -\u003e Disabled)",
+        "Undo":  "\n        Set-Service -Name $name -StartupType $prevStart -EA SilentlyContinue\n    "
+    },
+    {
+        "Area":  "service",
+        "Target":  "RetailDemo (Manual -\u003e Disabled)",
+        "Undo":  "\n        Set-Service -Name $name -StartupType $prevStart -EA SilentlyContinue\n    "
+    },
+    {
+        "Area":  "service",
+        "Target":  "WalletService (Manual -\u003e Disabled)",
+        "Undo":  "\n        Set-Service -Name $name -StartupType $prevStart -EA SilentlyContinue\n    "
+    },
+    {
+        "Area":  "service",
+        "Target":  "PhoneSvc (Manual -\u003e Disabled)",
+        "Undo":  "\n        Set-Service -Name $name -StartupType $prevStart -EA SilentlyContinue\n    "
+    },
+    {
+        "Area":  "service",
+        "Target":  "WMPNetworkSvc (Manual -\u003e Disabled)",
+        "Undo":  "\n        Set-Service -Name $name -StartupType $prevStart -EA SilentlyContinue\n    "
+    },
+    {
+        "Area":  "service",
+        "Target":  "dmwappushservice (Manual -\u003e Disabled)",
+        "Undo":  "\n        Set-Service -Name $name -StartupType $prevStart -EA SilentlyContinue\n    "
+    },
+    {
+        "Area":  "service",
+        "Target":  "WerSvc (Manual -\u003e Manual)",
+        "Undo":  "\n        Set-Service -Name $name -StartupType $prevStart -EA SilentlyContinue\n    "
+    }
+]
