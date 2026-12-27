@@ -1,13 +1,19 @@
-# Efka Engineering System (EES)
+# Pi Engineering System
 
 > Lapisan kontrol engineering siap produksi: gerbang verifikasi, batas eksekusi, admission control,
-> dan bukti kerja — untuk mesin mana pun, berdiri sendiri, tanpa kredensial di repo.
+> dan bukti kerja — satu harness (pi), enam kategori, lima gerbang, bukti di setiap langkah.
 
-![status](https://img.shields.io/badge/gate-verify--all%20OK%206%2F6-brightgreen) ![version](https://img.shields.io/badge/version-2.4.0-blue) ![baseline](https://img.shields.io/badge/baseline-20261227-informational) ![license platform](https://img.shields.io/badge/platform-Windows%20%7C%20WSL2-lightgrey)
+![status](https://img.shields.io/badge/gate-verify--all%20OK%207%2F7-brightgreen) ![version](https://img.shields.io/badge/version-2.4.0-blue) ![baseline](https://img.shields.io/badge/baseline-clean--20261228-informational) ![platform](https://img.shields.io/badge/platform-Windows%20%7C%20WSL2-lightgrey) ![ci](https://github.com/EfkaStudio-prd/Pi-Engineering-System-/actions/workflows/ci.yml/badge.svg)
 
-**EES bukan aplikasi.** EES adalah *fondasi kerja* untuk agen AI + manusia: memeriksa kesiapan
-toolchain, menegakkan invarian, menjalankan perintah di dalam sandbox yang fail-closed, dan
-mencatat bukti bahwa pekerjaan benar-benar lulus uji — bukan sekadar klaim "done".
+## Arsitektur
+
+![Arsitektur Pi Engineering System](docs/diagrams/pi-system-diagram.png)
+
+<sub>Sumber: [`docs/diagrams/pi-system-diagram.py`](docs/diagrams/pi-system-diagram.py) — generator deterministik, tanpa layout solver. Status diambil dari run 2026-12-28, bukan asumsi.</sub>
+
+**Bukan aplikasi.** Ini *fondasi kerja* untuk agen AI + manusia: memeriksa kesiapan toolchain,
+menegakkan invarian, menjalankan perintah di dalam sandbox yang fail-closed, dan mencatat bukti
+bahwa pekerjaan benar-benar lulus uji — bukan sekadar klaim "done".
 
 ---
 
@@ -106,11 +112,11 @@ Aturan status: **selesai = gate hijau + output teramati**. `PASS / FAIL / NOT_CH
 
 ```powershell
 # Windows
-irm https://raw.githubusercontent.com/EfkaStudio-prd/Efka-Engineering-/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/EfkaStudio-prd/Pi-Engineering-System-/main/install.ps1 | iex
 ```
 ```bash
 # Linux / WSL
-curl -fsSL https://raw.githubusercontent.com/EfkaStudio-prd/Efka-Engineering-/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/EfkaStudio-prd/Pi-Engineering-System-/main/install.sh | bash
 ```
 
 Mulai dari **[docs/INSTALL.md](docs/INSTALL.md)** → **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** → **[docs/GATES.md](docs/GATES.md)**. Dokumentasi lengkap ekosistem (paper): **[PAPER.md](PAPER.md)**.

@@ -1,5 +1,7 @@
 # Efka Engineering System 2.4.0 — Paper Ekosistem
 
+![Arsitektur Pi Engineering System](docs/diagrams/pi-system-diagram.png)
+
 **Status: production-ready · Tanggal: 2026-12-27 · Skor: 95/100 · Gate: OK=6 FAIL=0**
 
 ---
