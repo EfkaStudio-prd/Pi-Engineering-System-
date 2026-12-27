@@ -1,0 +1,113 @@
+[
+  {
+    "Kind": "reg",
+    "Path": "HKCU\\SOFTWARE\\Policies\\Microsoft\\Edge",
+    "Name": "StartupBoostEnabled",
+    "Existed": false,
+    "PrevValue": null,
+    "PrevType": "String"
+  },
+  {
+    "Kind": "reg",
+    "Path": "HKCU\\SOFTWARE\\Policies\\Microsoft\\Edge",
+    "Name": "BackgroundModeEnabled",
+    "Existed": false,
+    "PrevValue": null,
+    "PrevType": "String"
+  },
+  {
+    "Kind": "reg",
+    "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "Name": "TaskbarDa",
+    "Existed": false,
+    "PrevValue": null,
+    "PrevType": "String"
+  },
+  {
+    "Kind": "reg",
+    "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "Name": "TaskbarMn",
+    "Existed": false,
+    "PrevValue": null,
+    "PrevType": "String"
+  },
+  {
+    "Kind": "reg",
+    "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
+    "Name": "GlobalUserDisabled",
+    "Existed": false,
+    "PrevValue": null,
+    "PrevType": "String"
+  },
+  {
+    "Kind": "reg",
+    "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "Name": "SilentInstalledAppsEnabled",
+    "Existed": false,
+    "PrevValue": null,
+    "PrevType": "String"
+  },
+  {
+    "Kind": "reg",
+    "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "Name": "SoftLandingEnabled",
+    "Existed": false,
+    "PrevValue": null,
+    "PrevType": "String"
+  },
+  {
+    "Kind": "svc",
+    "Name": "MapsBroker",
+    "PrevStart": "Automatic"
+  },
+  {
+    "Kind": "svc",
+    "Name": "XboxGipSvc",
+    "PrevStart": "Manual"
+  },
+  {
+    "Kind": "svc",
+    "Name": "XblAuthManager",
+    "PrevStart": "Manual"
+  },
+  {
+    "Kind": "svc",
+    "Name": "XblGameSave",
+    "PrevStart": "Manual"
+  },
+  {
+    "Kind": "svc",
+    "Name": "XboxNetApiSvc",
+    "PrevStart": "Manual"
+  },
+  {
+    "Kind": "svc",
+    "Name": "RetailDemo",
+    "PrevStart": "Manual"
+  },
+  {
+    "Kind": "svc",
+    "Name": "WalletService",
+    "PrevStart": "Manual"
+  },
+  {
+    "Kind": "svc",
+    "Name": "PhoneSvc",
+    "PrevStart": "Manual"
+  },
+  {
+    "Kind": "svc",
+    "Name": "WMPNetworkSvc",
+    "PrevStart": "Manual"
+  },
+  {
+    "Kind": "svc",
+    "Name": "dmwappushservice",
+    "PrevStart": "Manual"
+  },
+  {
+    "Kind": "svc",
+    "Name": "WerSvc",
+    "PrevStart": "Manual"
+  }
+]
