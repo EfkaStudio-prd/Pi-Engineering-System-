@@ -38,7 +38,16 @@ Sudah tertutup 2026-12-27: gitleaks 8.30.1 (Win+WSL, masuk gate), osv-scanner 2.
 ## Pi automation (2026-12-29)
 
 - **Guardrail dialog** (`~/.pi/agent/extensions/efka-guardrails.ts`): deny -> pilih Allow in this section / Allow for this task / Auto allow / Deny. Allowlist di vault `System/guardrail-allowlist.json` (scope task|auto). Tanpa UI tetap block.
-- **Modes**: `/mode re-sd` (rea + jadx MCP), `/mode fab` (kerangka; CAD belum dirakit), `/mode off`, `/continue` (sesi lanjutan dari handoff). State: `System/active-mode.json`, dipulihkan saat `session_start`.
+- **Modes**: `/mode re-sd` (rea + jadx MCP), `/mode fab` (skill DWI fab via `resources_discover` + MCP `cad`), `/mode off`, `/continue` (sesi lanjutan dari handoff). State: `System/active-mode.json`, dipulihkan saat `session_start`.
 - **Auto memory**: `session_shutdown(quit)` -> `Tasks/session-memory-YYYY-MM-DD.md`.
 - **Auto compact**: settings.json `compaction{enabled, reserveTokens 16384, keepRecentTokens 20000}`; `session_compact` -> judul `↳ lanjutan: <nama>` + `System/handoff.json`.
 - Detail: vault `Pi Agent Automation.md`.
+
+## Fab mode (2026-12-29)
+
+- Bundle kanonik WSL: `/home/efka/Fabrication-Bundle-Package` (R1.1 ALL_IN_ONE, `sha256sum -c SHA256SUMS_ALL_IN_ONE.txt` 583/583 OK).
+- `/mode fab` memuat 4 skill dari `~/.pi/agent/fab-skills` (`dwi-fab-default`, `fabrication-cad-workflow`, `fabrication-design-package`, `compact-dimensional-drawing`) lewat `resources_discover`; `/mode re-sd` dan `/mode off` tidak memuatnya. Nama frontmatter dinormalkan ke kebab-case; isi SKILL.md milik bundle di-symlink.
+- MCP `cad`: `cad mcp` (cad 0.11.31, `cad server` aktif). Smoke: plate 100×60×12 mm -> STEP 31.5 KB.
+- Tooling: `~/.ees/fab-venv` (python 3.12) untuk `dsc_validate.py`, `build_package.py`, `qa_r2.py`; poppler-utils 24.02 di `~/.local/opt/poppler` + wrapper `~/.local/bin/{pdftoppm,pdftotext,pdffonts}`.
+- Bukti: `dsc_validate.py` PASS (8/8 check); golden DS-01 `build_package.py` 38/38 PASS; `qa_r2.py` 79/79 PASS.
+- Plugin upstream: `cad plugin install` memasang `git:github.com/earthtojake/text-to-cad@latest` di Pi (9 skill upstream) dan menduplikasi skill ke `~/.claude`, `~/.config/opencode`, `~/.hermes` (belum dibersihkan; tidak dipakai di WSL pi-only).
