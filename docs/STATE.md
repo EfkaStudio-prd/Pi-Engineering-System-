@@ -34,3 +34,11 @@ Sudah tertutup 2026-12-27: gitleaks 8.30.1 (Win+WSL, masuk gate), osv-scanner 2.
 - **WSL**: pi 1.12.0 saja (satu-satunya harness). Windows pi dihapus (337 MB -> `C:\Users\Pongo\_removed-pi-20261229`, PATH user entry dibersihkan).
 - **Windows**: Codex CLI 0.180.0 saja. Skill Codex tetap di `C:\Users\Pongo\.agents\skills`.
 - Warning pi Windows (jadx 0.7.1 hilang, rea path node lama, fff home-dir) tidak relevan lagi.
+
+## Pi automation (2026-12-29)
+
+- **Guardrail dialog** (`~/.pi/agent/extensions/efka-guardrails.ts`): deny -> pilih Allow in this section / Allow for this task / Auto allow / Deny. Allowlist di vault `System/guardrail-allowlist.json` (scope task|auto). Tanpa UI tetap block.
+- **Modes**: `/mode re-sd` (rea + jadx MCP), `/mode fab` (kerangka; CAD belum dirakit), `/mode off`, `/continue` (sesi lanjutan dari handoff). State: `System/active-mode.json`, dipulihkan saat `session_start`.
+- **Auto memory**: `session_shutdown(quit)` -> `Tasks/session-memory-YYYY-MM-DD.md`.
+- **Auto compact**: settings.json `compaction{enabled, reserveTokens 16384, keepRecentTokens 20000}`; `session_compact` -> judul `↳ lanjutan: <nama>` + `System/handoff.json`.
+- Detail: vault `Pi Agent Automation.md`.
