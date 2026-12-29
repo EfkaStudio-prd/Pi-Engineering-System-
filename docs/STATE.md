@@ -27,3 +27,10 @@ Sudah tertutup 2026-12-27: gitleaks 8.30.1 (Win+WSL, masuk gate), osv-scanner 2.
 
 - 2026-12-27: katalog 196 model 9Router → Codex (`models-9router.json`), commit adapter probes, retry probe responses, STATE.md dibuat.
 - 2026-12-24: EES 2.2.0–2.4.0 (execution boundary, admission control, Understand-Anything).
+
+## TUI layout (2026-12-29)
+
+`tui/launch.sh` (alias `ees-tui`) — 4 panel live: WORKSPACE · LIVE EXECUTION (pi) · INFRA+CHAT · METRICS.
+Panel data nyata; tidak ada mock. Lihat `tui/README.md`.
+
+Gate: OK=7 WARN=0 FAIL=0 (probe adapter dipindah ke combo `build`; `researcher` hang >45s upstream).

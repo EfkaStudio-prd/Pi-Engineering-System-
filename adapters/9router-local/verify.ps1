@@ -9,7 +9,9 @@ param(
     [string]$ModuleRoot = 'C:\9Router_Backup',
     [string]$GatewayBase = 'http://127.0.0.1:20128',
     [string]$ApiKeyFile = (Join-Path $env:USERPROFILE '.codex\secrets\9router-api-key'),
-    [string]$ProbeModel = 'researcher'
+    # Probe with the default combo: 'researcher' hangs >45s upstream on 2026-12-29 while
+    # 'build' answers in ~1s. The probe must test the gateway, not one combo's provider lag.
+    [string]$ProbeModel = 'build'
 )
 
 $ErrorActionPreference = 'Continue'
