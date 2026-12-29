@@ -29,6 +29,30 @@ CYAN = "\033[38;5;80m"
 BOLD = "\033[1m"
 
 
+CACHE_DIR = pathlib.Path("/tmp/ees-tui-cache")
+CACHE_DIR.mkdir(parents=True, exist_ok=True)
+HEARTBEAT = CACHE_DIR / "heartbeat.json"
+
+
+def cached(key, ttl, fn):
+    """Memoise fn() for ttl seconds in /tmp. Panels run every few seconds; spawning
+    `podman`/`git`/`pi` on Windows paths each time burned ~15% of a core."""
+    f = CACHE_DIR / f"{key}.json"
+    try:
+        if f.exists():
+            blob = json.loads(f.read_text())
+            if time.time() - blob.get("t", 0) < ttl:
+                return blob["v"]
+    except Exception:
+        pass
+    v = fn()
+    try:
+        f.write_text(json.dumps({"t": time.time(), "v": v}))
+    except Exception:
+        pass
+    return v
+
+
 def clear():
     sys.stdout.write("\033[2J\033[H")
 
@@ -61,12 +85,22 @@ def run(cmd, timeout=4):
         return ""
 
 
-def gateway():
+def _pi_version():
+    pkg = HOME / ".local" / "lib" / "node_modules" / "@earendil-works" / "pi-coding-agent" / "package.json"
     try:
-        with urllib.request.urlopen("http://127.0.0.1:20128/api/health", timeout=1.5) as r:
-            return json.loads(r.read().decode()).get("ok") is True
+        return json.loads(pkg.read_text())["version"]
     except Exception:
-        return False
+        return run("pi --version 2>/dev/null") or "?"
+
+
+def gateway():
+    def probe():
+        try:
+            with urllib.request.urlopen("http://127.0.0.1:20128/api/health", timeout=1.5) as r:
+                return json.loads(r.read().decode()).get("ok") is True
+        except Exception:
+            return False
+    return cached("gateway", 8, probe)
 
 
 def last_gate():
@@ -99,7 +133,7 @@ def panel_workspace():
     rule("WORKSPACE")
     sys.stdout.write(f"{BOLD}{PURPLE}▾ PI · WSL: UBUNTU-24.04{RESET}\n")
     sys.stdout.write(f"{DIM}  ▾ agent{RESET}\n")
-    ver = run("pi --version 2>/dev/null") or "?"
+    ver = _pi_version()
     row("orchestrator", f"pi {ver}", "✓", GREEN, indent=4)
     gw = gateway()
     row("router", "9router :20128", "✓" if gw else "✗", GREEN if gw else RED, indent=4)
@@ -108,7 +142,8 @@ def panel_workspace():
     sk = skills_count()
     sys.stdout.write(f"{DIM}  ▾ skills{RESET}  {sk}\n")
     vault = pathlib.Path("/mnt/c/Users/Pongo/Documents/Efka PRD")
-    vstate = run(f'git -C "{vault}" status --porcelain 2>/dev/null | head -1') if vault.exists() else ""
+    vstate = cached("vault_dirty", 60, lambda: run(
+        f'git -C "{vault}" status --porcelain 2>/dev/null | head -1') if vault.exists() else "")
     row("memory", "vault " + ("dirty" if vstate else "clean"), "✓" if vault.exists() else "✗",
         GREEN if vault.exists() and not vstate else AMBER)
     try:
@@ -126,11 +161,13 @@ def panel_infra():
     infos = []
     infos.append(("9router", "20128", gateway()))
     vault = pathlib.Path("/mnt/c/Users/Pongo/Documents/Efka PRD")
-    vstate = run(f'git -C "{vault}" status --porcelain 2>/dev/null | head -1') if vault.exists() else "x"
+    vstate = cached("vault_dirty", 60, lambda: run(
+        f'git -C "{vault}" status --porcelain 2>/dev/null | head -1') if vault.exists() else "x")
     infos.append(("vault", "obsidian", vault.exists() and not vstate))
-    img = run("podman images --format '{{.Repository}}:{{.Tag}}' 2>/dev/null | grep -c alpine")
+    img = cached("podman_alpine", 600, lambda: run(
+        "podman images --format '{{.Repository}}:{{.Tag}}' 2>/dev/null | grep -c alpine"))
     infos.append(("sandbox", "alpine pinned" if img.strip() not in ("", "0") else "missing", img.strip() not in ("", "0")))
-    yv = run("python3 -c 'import yara;print(yara.__version__)' 2>/dev/null")
+    yv = cached("yara_version", 3600, lambda: run("python3 -c 'import yara;print(yara.__version__)' 2>/dev/null"))
     infos.append(("yara", yv or "missing", bool(yv)))
     bad = 0
     for label, value, good in infos:
@@ -194,6 +231,11 @@ def panel_metrics():
     ping_ms = f"{float(ping) * 1000:.0f}ms" if ping else "–"
     stamp, counts = last_gate()
     gatestr = f"{counts[0]}/{counts[1]}" if counts else "?"
+    try:
+        HEARTBEAT.write_text(json.dumps({"t": time.time(), "gate": gatestr, "ok": bool(counts and counts[0] == counts[1]),
+                                         "gw": ping_ms, "sandbox": gateway()}))
+    except Exception:
+        pass
     gatecol = GREEN if counts and counts[0] == counts[1] else AMBER
     w = width()
     cells = [
@@ -210,7 +252,18 @@ def panel_metrics():
 
 
 def panel_topbar():
-    """One-line chip strip for the tmux top bar (no newline)."""
+    """One-line chip strip for the tmux top bar. Reads the heartbeat the metrics loop
+    writes, so refreshing the status line costs no subprocess."""
+    try:
+        hb = json.loads(HEARTBEAT.read_text())
+        if time.time() - hb.get("t", 0) < 30:
+            colour = GREEN if hb.get("ok") else AMBER
+            gate = f"{colour}{'PASS' if hb.get('ok') else 'FAIL'} {hb.get('gate', '?')}{RESET}"
+            sandbox = f"{GREEN}◉ SANDBOXED{RESET}" if hb.get("sandbox") else f"{RED}◌ GATEWAY DOWN{RESET}"
+            sys.stdout.write(f"{gate}  {DIM}·{RESET}  {sandbox}  {DIM}·{RESET}  {BOLD}{time.strftime('%H:%M')}{RESET}")
+            return
+    except Exception:
+        pass
     stamp, counts = last_gate()
     if counts:
         ok, total, failed = counts

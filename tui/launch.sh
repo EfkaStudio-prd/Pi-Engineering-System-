@@ -25,7 +25,7 @@ loop() { # $1 = panel name, $2 = interval seconds
 }
 
 # 1) bottom metrics pane first, so it spans the full width
-METRICS_ID=$(tmux new-session -d -s "$SESSION" -x 220 -y 55 -n main -P -F '#{pane_id}' -c "$HOME" "$(loop metrics 6)")
+METRICS_ID=$(tmux new-session -d -s "$SESSION" -x 220 -y 55 -n main -P -F '#{pane_id}' -c "$HOME" "$(loop metrics 10)")
 
 # 2) options AFTER the session exists (a server with no session exits and drops -g options)
 tmux set-option -g default-terminal "tmux-256color"
@@ -44,14 +44,14 @@ tmux set-option -g pane-active-border-style "fg=#8b6cff"
 tmux set-option -g history-limit 50000
 
 # 3) top area (becomes centre + left + right)
-TOP_ID=$(tmux split-window -v -b -t "$METRICS_ID" -P -F '#{pane_id}' -c "$HOME" "$(loop workspace 20)")
+TOP_ID=$(tmux split-window -v -b -t "$METRICS_ID" -P -F '#{pane_id}' -c "$HOME" "$(loop workspace 45)")
 
 # 4) left column
-LEFT_ID=$(tmux split-window -hb -t "$TOP_ID" -l 34 -P -F '#{pane_id}' -c "$HOME" "$(loop workspace 20)")
+LEFT_ID=$(tmux split-window -hb -t "$TOP_ID" -l 34 -P -F '#{pane_id}' -c "$HOME" "$(loop workspace 45)")
 
 # 5) right column, then split it: INFRA over CHAT
-RIGHT_ID=$(tmux split-window -h -t "$TOP_ID" -l 42 -P -F '#{pane_id}' -c "$HOME" "$(loop infra 12)")
-SESSIONS_ID=$(tmux split-window -v -t "$RIGHT_ID" -l 50% -P -F '#{pane_id}' -c "$HOME" "$(loop sessions 30)")
+RIGHT_ID=$(tmux split-window -h -t "$TOP_ID" -l 42 -P -F '#{pane_id}' -c "$HOME" "$(loop infra 25)")
+SESSIONS_ID=$(tmux split-window -v -t "$RIGHT_ID" -l 50% -P -F '#{pane_id}' -c "$HOME" "$(loop sessions 60)")
 
 # 6) centre = pi
 tmux respawn-pane -k -t "$TOP_ID" -c "$HOME" "pi"
