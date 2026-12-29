@@ -28,3 +28,9 @@ Sudah tertutup 2026-12-27: gitleaks 8.30.1 (Win+WSL, masuk gate), osv-scanner 2.
 - 2026-12-27: katalog 196 model 9Router → Codex (`models-9router.json`), commit adapter probes, retry probe responses, STATE.md dibuat.
 - 2026-12-24: EES 2.2.0–2.4.0 (execution boundary, admission control, Understand-Anything).
 
+
+## Harness policy (2026-12-29)
+
+- **WSL**: pi 1.12.0 saja (satu-satunya harness). Windows pi dihapus (337 MB -> `C:\Users\Pongo\_removed-pi-20261229`, PATH user entry dibersihkan).
+- **Windows**: Codex CLI 0.180.0 saja. Skill Codex tetap di `C:\Users\Pongo\.agents\skills`.
+- Warning pi Windows (jadx 0.7.1 hilang, rea path node lama, fff home-dir) tidak relevan lagi.
